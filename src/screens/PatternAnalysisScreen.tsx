@@ -21,6 +21,8 @@ import { MaterialIcons as Icon } from '@expo/vector-icons';
 import {LineChart} from 'react-native-chart-kit';
 import {useTrading} from '../context/TradingContext';
 import PatternAnalysisService, {PatternResult, TechnicalIndicators} from '../services/PatternAnalysis';
+import DateTimePickerModal from "react-native-modal-datetime-picker";
+import moment from 'moment';
 
 const screenWidth = Dimensions.get('window').width;
 
@@ -34,18 +36,44 @@ const PatternAnalysisScreen = ({navigation}: any) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedPattern, setSelectedPattern] = useState<PatternResult | null>(null);
 
+  const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
+  const [datePickerMode, setDatePickerMode] = useState('start'); // 'start' or 'end'
+  const [startDate, setStartDate] = useState(moment().subtract(60, 'days').toDate());
+  const [endDate, setEndDate] = useState(moment().toDate());
+
   useEffect(() => {
     if (selectedSymbol) {
       analyzeStock();
     }
-  }, [selectedSymbol]);
+  }, [selectedSymbol, startDate, endDate]);
+
+  const showDatePicker = (mode: 'start' | 'end') => {
+    setDatePickerMode(mode);
+    setDatePickerVisibility(true);
+  };
+
+  const hideDatePicker = () => {
+    setDatePickerVisibility(false);
+  };
+
+  const handleConfirmDate = (date: Date) => {
+    if (datePickerMode === 'start') {
+      setStartDate(date);
+    } else {
+      setEndDate(date);
+    }
+    hideDatePicker();
+  };
 
   const analyzeStock = async () => {
     if (!selectedSymbol) return;
 
     setLoading(true);
     try {
-      const data = await getHistoricalData(selectedSymbol, 60); // 60 days of data
+      const formattedStartDate = moment(startDate).format('YYYY-MM-DD');
+      const formattedEndDate = moment(endDate).format('YYYY-MM-DD');
+
+      const data = await getHistoricalData(selectedSymbol, formattedStartDate, formattedEndDate);
       setHistoricalData(data);
 
       if (data.length > 0) {
@@ -126,6 +154,21 @@ const PatternAnalysisScreen = ({navigation}: any) => {
                 {symbol.split(':')[1]}
               </Chip>
             ))}
+          </View>
+        </Card.Content>
+      </Card>
+
+      {/* Date Range Selection */}
+      <Card style={styles.card}>
+        <Card.Content>
+          <Title>Select Date Range</Title>
+          <View style={styles.dateRangeContainer}>
+            <Button mode="outlined" onPress={() => showDatePicker('start')} style={styles.dateButton}>
+              Start Date: {moment(startDate).format('YYYY-MM-DD')}
+            </Button>
+            <Button mode="outlined" onPress={() => showDatePicker('end')} style={styles.dateButton}>
+              End Date: {moment(endDate).format('YYYY-MM-DD')}
+            </Button>
           </View>
         </Card.Content>
       </Card>
@@ -322,7 +365,20 @@ const PatternAnalysisScreen = ({navigation}: any) => {
             </Card>
           )}
 
-          {/* Action Buttons */}
+          {/* Pattern Analysis Details */}
+          <Card style={styles.card}>
+            <Card.Content>
+              <Title>Pattern Analysis Details</Title>
+              <Text style={styles.detailTitle}>Patterns Detected:</Text>
+              <Text>Doji, Hammer, Engulfing (Bullish/Bearish), Head and Shoulders, Triangle (Ascending/Descending)</Text>
+              <Text style={styles.detailTitle}>Data Range:</Text>
+              <Text>The analysis is based on data from {moment(startDate).format('YYYY-MM-DD')} to {moment(endDate).format('YYYY-MM-DD')}.</Text>
+              <Text style={styles.detailTitle}>Recommendation Logic:</Text>
+              <Text>The recommendation is based on a voting system of bullish and bearish signals from technical indicators and detected patterns. For example, a bullish pattern or an oversold RSI would count as a bullish signal.</Text>
+              <Text style={styles.detailTitle}>Confidence Score:</Text>
+              <Text>The confidence score is calculated based on the difference between the number of bullish and bearish signals. A score of less than 50 is bearish, and a score of more than 50 is bullish.</Text>
+            </Card.Content>
+          </Card>
           <Card style={styles.card}>
             <Card.Content>
               <Title>Actions</Title>
@@ -405,6 +461,14 @@ const PatternAnalysisScreen = ({navigation}: any) => {
           )}
         </Modal>
       </Portal>
+
+      <DateTimePickerModal
+        isVisible={isDatePickerVisible}
+        mode="date"
+        onConfirm={handleConfirmDate}
+        onCancel={hideDatePicker}
+        date={datePickerMode === 'start' ? startDate : endDate}
+      />
     </ScrollView>
   );
 };
@@ -540,6 +604,15 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     marginTop: 16,
+  },
+  dateRangeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: 10,
+  },
+  dateButton: {
+    flex: 1,
+    marginHorizontal: 5,
   },
 });
 

@@ -59,12 +59,13 @@ export interface HistoricalCandle {
   volume: number;
 }
 
-async function getHistoricalDaily(symbol: string, days: number): Promise<HistoricalCandle[]> {
+async function getHistoricalDaily(symbol: string, fromDate: string, toDate: string): Promise<HistoricalCandle[]> {
   const ySym = toYahooSymbol(symbol);
-  // ranges: 1mo,3mo,6mo,1y etc. Use interval=1d and period from days parameter via UNIX timestamps.
-  const nowSec = Math.floor(Date.now() / 1000);
-  const fromSec = nowSec - days * 86400;
-  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?period1=${fromSec}&period2=${nowSec}&interval=1d`;
+  // Convert YYYY-MM-DD dates to Unix timestamps (seconds since epoch)
+  const fromSec = Math.floor(new Date(fromDate).getTime() / 1000);
+  const toSec = Math.floor(new Date(toDate).getTime() / 1000);
+
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?period1=${fromSec}&period2=${toSec}&interval=1d`;
   const resp = await fetch(url);
   if (!resp.ok) throw new Error(`FreeNSEData historical error: ${await resp.text()}`);
   const json = await resp.json();

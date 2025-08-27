@@ -58,7 +58,7 @@ class BreezeAPI {
     }
   }
 
-  async getHistoricalDaily(symbol: string, days: number) {
+  async getHistoricalDaily(symbol: string, fromDate: string, toDate: string) {
     try {
       // TODO: Replace with Breeze historical OHLC endpoint per docs
       // Example (pseudo): GET /market/historical/ohlc?symbol=RELIANCE&interval=1day&from=&to=
@@ -66,7 +66,7 @@ class BreezeAPI {
     } catch (e) {
       console.warn(String(e));
       const { default: FreeNSEData } = await import('./FreeNSEData');
-      return FreeNSEData.getHistoricalDaily(symbol, days);
+      return FreeNSEData.getHistoricalDaily(symbol, fromDate, toDate);
     }
   }
 

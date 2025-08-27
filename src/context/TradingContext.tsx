@@ -26,7 +26,7 @@ interface TradingContextType {
   refreshPositions: () => Promise<void>;
   addToWatchlist: (symbol: string) => void;
   removeFromWatchlist: (symbol: string) => void;
-  getHistoricalData: (symbol: string, days: number) => Promise<CandlestickData[]>;
+  getHistoricalData: (symbol: string, fromDate: string, toDate: string) => Promise<CandlestickData[]>;
   loading: boolean;
   // Market data provider
   marketDataProvider: 'zerodha' | 'free' | 'breeze';
@@ -202,11 +202,11 @@ export function TradingProvider({children}: {children: React.ReactNode}) {
     }
   }
 
-  async function getHistoricalData(symbol: string, days: number): Promise<CandlestickData[]> {
+  async function getHistoricalData(symbol: string, fromDate: string, toDate: string): Promise<CandlestickData[]> {
     try {
       if (marketDataProvider === 'free') {
         const { default: FreeNSEData } = await import('../services/FreeNSEData');
-        const candles = await FreeNSEData.getHistoricalDaily(symbol, days);
+        const candles = await FreeNSEData.getHistoricalDaily(symbol, fromDate, toDate);
         return candles.map(c => ({
           timestamp: c.timestamp,
           open: c.open,
@@ -217,7 +217,7 @@ export function TradingProvider({children}: {children: React.ReactNode}) {
         }));
       } else if (marketDataProvider === 'breeze') {
         const { default: BreezeAPI } = await import('../services/BreezeAPI');
-        const candles = await BreezeAPI.getHistoricalDaily(symbol, days);
+        const candles = await BreezeAPI.getHistoricalDaily(symbol, fromDate, toDate);
         return candles.map(c => ({
           timestamp: c.timestamp,
           open: c.open,
@@ -227,9 +227,6 @@ export function TradingProvider({children}: {children: React.ReactNode}) {
           volume: c.volume,
         }));
       }
-
-      const to = new Date().toISOString().split('T')[0];
-      const from = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
 
       // Properly map to instrument token
       const { toInstrumentToken } = await import('../services/Instruments');
@@ -242,8 +239,8 @@ export function TradingProvider({children}: {children: React.ReactNode}) {
       const response = await ZerodhaAPI.getHistoricalData(
         token,
         'day',
-        from,
-        to
+        fromDate,
+        toDate
       );
 
       return response.data.candles.map((candle: any) => ({
