@@ -248,7 +248,7 @@
 - Guided trading with AI recommendations
 - Built-in risk management
 - Educational tooltips and explanations
-- Paper trading mode (coming soon)
+- Paper trading mode (accessible without login)
 
 ### **Intermediate Traders**
 - Advanced technical analysis tools
@@ -273,7 +273,6 @@
 ## 🛣️ **Roadmap Features**
 
 ### **Coming Soon (v1.1)**
-- ✅ Paper Trading Mode
 - ✅ Options Chain Analysis
 - ✅ Earnings Calendar Integration
 - ✅ Social Trading Features

@@ -2,7 +2,7 @@ import React from 'react';
 import {NavigationContainer} from '@react-navigation/native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createStackNavigator} from '@react-navigation/stack';
-import { MaterialIcons as Icon } from '@expo/vector-icons';
+import { MaterialCommunityIcons as Icon } from '@expo/vector-icons';
 import {Provider as PaperProvider} from 'react-native-paper';
 import AppTheme from './src/theme';
 
@@ -42,6 +42,10 @@ function MainTabs() {
             iconName = focused ? 'search' : 'search';
           } else if (route.name === 'Portfolio') {
             iconName = focused ? 'account-balance-wallet' : 'account-balance-wallet';
+          } else if (route.name === 'Demo') {
+            iconName = focused ? 'test-tube' : 'test-tube';
+          } else if (route.name === 'AutoTrader') {
+            iconName = focused ? 'robot' : 'robot';
           } else if (route.name === 'Settings') {
             iconName = focused ? 'settings' : 'settings';
           }
@@ -56,7 +60,6 @@ function MainTabs() {
       <Tab.Screen name="Trading" component={TradingScreen} />
       <Tab.Screen name="Scanner" component={ScannerScreen} />
       <Tab.Screen name="Portfolio" component={PortfolioScreen} />
-      <Tab.Screen name="Demo" component={DemoPatternOrderScreen} />
       <Tab.Screen name="AutoTrader" component={AutoTraderScreen} />
       <Tab.Screen name="Settings" component={SettingsScreen} />
     </Tab.Navigator>
@@ -69,6 +72,7 @@ function AppStack() {
       <Stack.Screen name="Login" component={LoginScreen} options={{headerShown: false}} />
       <Stack.Screen name="Main" component={MainTabs} options={{headerShown: false}} />
       <Stack.Screen name="StockDetail" component={StockDetailScreen} />
+      <Stack.Screen name="Demo" component={DemoPatternOrderScreen} />
     </Stack.Navigator>
   );
 }

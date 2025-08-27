@@ -32,11 +32,9 @@ npm start
 
 ### 4. First Login 🔐
 1. Open the app
-2. Enter your **Zerodha credentials**:
-   - User ID: Your Zerodha client ID
-   - API Key: From Developer Console
-   - Access Token: From API authentication
-3. Tap **"Login"**
+2. You have two options:
+   - **Login with Zerodha**: Enter your Zerodha credentials to access all features.
+   - **Try Demo**: Tap the "Try Demo" button to explore the app's features without a Zerodha account.
 
 ### 5. Quick Tour 🎯
 
@@ -74,7 +72,14 @@ npm start
 - Set up notifications
 - Customize preferences
 
+### 6. Demo Mode 🧪
+- Explore the app's features with sample data.
+- Test the pattern analysis and trading screens.
+- No real money is involved.
+
 ---
+
+## 🚨 Important First Steps
 
 ## 🚨 Important First Steps
 

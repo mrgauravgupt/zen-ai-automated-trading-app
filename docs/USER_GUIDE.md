@@ -47,26 +47,19 @@ npm run ios      # For iOS
 
 #### Step 4: First Login
 1. Open the AI Trader app
-2. Enter your Zerodha credentials:
-   - **User ID**: Your Zerodha client ID
-   - **Password**: Your Zerodha password
-   - **API Key**: From Developer Console
-   - **Access Token**: From authorization flow
-3. Tap "Login"
+2. You have two options:
+   - **Login with Zerodha**: Enter your Zerodha credentials to access all features.
+   - **Try Demo**: Tap the "Try Demo" button to explore the app's features without a Zerodha account.
 
 ---
 
 ## App Overview
 
-### Navigation Structure
-The app uses a bottom tab navigation with 6 main screens:
+### Demo Mode 🧪
 
-- **Dashboard** 🏠 - Portfolio overview and market sentiment
-- **Analysis** 📊 - AI-powered stock pattern analysis
-- **Trading** 📈 - Place orders and manage trades
-- **Scanner** 🔍 - Find trading opportunities (NEW!)
-- **Portfolio** 💼 - View positions and holdings
-- **Settings** ⚙️ - App configuration and risk management
+- Explore the app's features with sample data.
+- Test the pattern analysis and trading screens.
+- No real money is involved.
 
 ---
 

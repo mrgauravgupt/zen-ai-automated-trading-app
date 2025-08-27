@@ -350,8 +350,6 @@ const TradingScreen = () => {
     }
   };
 
-  const selectedQuote = quotes[selectedSymbol];
-
   return (
     <ScrollView style={styles.container}>
       {/* Stock Selection */}

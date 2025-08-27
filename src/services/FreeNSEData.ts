@@ -12,7 +12,7 @@ function toYahooSymbol(nseSymbol: string): string {
 
 function fromYahooQuote(q: any, keySymbol: string): StockQuote {
   const last = q.regularMarketPrice ?? q.lastPrice ?? 0;
-  const prevClose = q.regularMarketPreviousClose ?? q.previousClose ?? last;
+  const prevClose = q.regularMarketPreviousClose ?? q.previousPrice ?? last;
   const change = (last - prevClose);
   const changePct = prevClose ? (change / prevClose) * 100 : 0;
   return {
@@ -61,9 +61,19 @@ export interface HistoricalCandle {
 
 async function getHistoricalDaily(symbol: string, fromDate: string, toDate: string): Promise<HistoricalCandle[]> {
   const ySym = toYahooSymbol(symbol);
+
   // Convert YYYY-MM-DD dates to Unix timestamps (seconds since epoch)
-  const fromSec = Math.floor(new Date(fromDate).getTime() / 1000);
-  const toSec = Math.floor(new Date(toDate).getTime() / 1000);
+  // Ensure dates are treated as UTC to avoid timezone issues
+  const fromDateObj = new Date(fromDate + 'T00:00:00Z'); // Append T00:00:00Z to treat as UTC
+  const toDateObj = new Date(toDate + 'T23:59:59Z');   // End of day for 'to' date in UTC
+
+  const fromSec = Math.floor(fromDateObj.getTime() / 1000);
+  const toSec = Math.floor(toDateObj.getTime() / 1000);
+
+  console.log(`FreeNSEData: Fetching historical data for ${symbol}`);
+  console.log(`  From Date (string): ${fromDate}, To Date (string): ${toDate}`);
+  console.log(`  From Date (object): ${fromDateObj.toISOString()}, To Date (object): ${toDateObj.toISOString()}`);
+  console.log(`  From Unix (seconds): ${fromSec}, To Unix (seconds): ${toSec}`);
 
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ySym)}?period1=${fromSec}&period2=${toSec}&interval=1d`;
   const resp = await fetch(url);

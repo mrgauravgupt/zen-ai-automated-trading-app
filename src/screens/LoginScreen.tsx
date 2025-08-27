@@ -119,6 +119,13 @@ const LoginScreen = ({navigation}: any) => {
             contentStyle={styles.loginButtonContent}>
             Login
           </Button>
+
+          <Button
+            mode="outlined"
+            onPress={() => navigation.navigate('Demo')}
+            style={styles.loginButton}>
+            Try Demo
+          </Button>
         </Card.Content>
       </Card>
 

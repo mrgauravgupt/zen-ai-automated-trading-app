@@ -31,7 +31,7 @@ Note: Diagrams use Mermaid syntax, which many Markdown renderers support. If not
 ```mermaid
 graph TD
   A[App.tsx] --> B[NavigationContainer]
-  B --> C[Stack: Login -> Main Tabs -> StockDetail]
+  B --> C[Stack: Login -> Demo -> Main Tabs -> StockDetail]
   C --> D[Tab: Dashboard]
   C --> E[Tab: Analysis]
   C --> F[Tab: Trading]
@@ -73,6 +73,7 @@ graph TD
 
 - Root Stack (in App.tsx)
   - route "Login" -> src/screens/LoginScreen.tsx
+  - route "Demo" -> src/screens/DemoPatternOrderScreen.tsx
   - route "Main" -> Bottom Tabs (MainTabs)
   - route "StockDetail" -> src/screens/StockDetailScreen.tsx
 
@@ -113,31 +114,25 @@ sequenceDiagram
   - On app load, AuthContext attempts to hydrate user from stored credentials and loads profile.
 
 
-## 4) Trading Context & Real-time Data
+## 4) Demo Mode
 
 - Files
-  - src/context/TradingContext.tsx (TradingProvider, useTrading)
-  - src/services/ZerodhaAPI.ts
+  - src/screens/LoginScreen.tsx (LoginScreen)
+  - src/screens/DemoPatternOrderScreen.tsx (DemoPatternOrderScreen)
 
-- Where in App: Used across tabs/screens (Dashboard, Trading, Portfolio, Stock Detail)
+- Where in App: "Login" route (initial screen)
 
 - Flow
 ```mermaid
 sequenceDiagram
-  participant UI as Any Screen
-  participant TC as TradingContext
-  participant API as ZerodhaAPI
-
-  UI->>TC: useTrading()
-  TC->>API: getPositions(), getQuote(watchlist)
-  API-->>TC: positions, quotes
-  TC->>API: connectWebSocket(onMessage)
-  API-->>TC: (placeholder) live data events
-  TC-->>UI: provide positions, quotes, historical data API wrappers
+  participant UI as LoginScreen
+  UI->>UI: Tap "Try Demo"
+  UI->>Navigation: navigate("Demo")
 ```
 
 - Notes
-  - WebSocket is a placeholder; real connection details for Kite should be implemented.
+  - The Demo screen is accessible without authentication.
+  - It uses sample data to showcase the app's features.
 
 
 ## 5) Dashboard (Portfolio Overview & Sentiment)
